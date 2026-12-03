@@ -1,0 +1,68 @@
+seed: 42
+paths:
+  dataset_path: release_data/depo
+  output_dir: runs/depo/canon_answer_only
+task:
+  name: typed_depo_implicit
+  args:
+    n: 225
+    train_max_hops: 16
+    eval_max_hops: 16
+    eval_hops:
+    - 1
+    - 2
+    - 4
+    - 8
+    - 12
+    - 16
+    queries_per_example: 10
+    eval_instances_per_bucket: 256
+    mini_vocab: 50
+    min_tlen: 1
+    max_tlen: 2
+    decode_mode: autoregressive
+    use_cot: false
+    trace_format: thought_then_answer
+    cot_reduction: subset_100_0_0
+    trace_keep_prob: 0.5
+data:
+  train_block_size: 2048
+loader:
+  train_batch_size: 64
+  eval_batch_size: 512
+  dataloader_num_workers: 8
+  pin_memory: true
+runtime:
+  use_deterministic_algorithms: false
+model:
+  family: canon_llama
+  n_layer: 8
+  n_head: 8
+  n_embd: 512
+  attn_implementation: sdpa
+  dropout: 0.0
+  canon_set: ABCD
+  rope_version: huggingface
+train:
+  max_train_steps: 150000
+  learning_rate: 0.002
+  weight_decay: 0.03
+  adam_beta1: 0.9
+  adam_beta2: 0.98
+  adam_epsilon: 1.0e-06
+  max_grad_norm: 1.0
+  gradient_accumulation_steps: 2
+  log_every_steps: 10
+  eval_every_steps: 5000
+  trainer_save_steps: 5000
+  trainer_save_total_limit: 1
+  keep_checkpoint_steps: []
+  metric_for_best_model: eval_val_acc_k16
+  trainer_optim: adamw_torch_fused
+  lr_scheduler_type: cosine_with_min_lr
+  min_lr_rate: 0.1
+  warmup_steps: 1000
+  bf16: true
+  fp16: false
+  ddp_find_unused_parameters: false
+  auto_resume: true

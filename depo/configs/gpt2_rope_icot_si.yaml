@@ -1,0 +1,80 @@
+seed: 42
+paths:
+  dataset_path: release_data/depo
+  output_dir: runs/depo/gpt2_rope_icot_si
+task:
+  name: typed_depo_implicit
+  args:
+    n: 225
+    train_max_hops: 16
+    eval_max_hops: 16
+    eval_hops:
+    - 1
+    - 2
+    - 4
+    - 8
+    - 12
+    - 16
+    queries_per_example: 10
+    eval_instances_per_bucket: 256
+    mini_vocab: 50
+    min_tlen: 1
+    max_tlen: 2
+    decode_mode: autoregressive
+    use_cot: false
+    trace_format: icot_si
+    cot_reduction: subset_100_0_0
+    trace_keep_prob: 0.5
+data:
+  train_block_size: 2048
+loader:
+  train_batch_size: 32
+  eval_batch_size: 64
+  dataloader_num_workers: 4
+  pin_memory: true
+runtime:
+  use_deterministic_algorithms: false
+model:
+  family: canon_llama
+  gated_mlp: false
+  hidden_act: silu
+  canon_set: ''
+  qk_norm: false
+  rms_norm_eps: 1.0e-06
+  rope_theta: 10000.0
+  attention_bias: false
+  mlp_bias: false
+  n_layer: 12
+  n_head: 12
+  n_embd: 768
+  intermediate_size: 3072
+  attn_implementation: sdpa
+  dropout: 0.0
+train:
+  max_train_steps: 150000
+  learning_rate: 0.0005
+  weight_decay: 0.03
+  adam_beta1: 0.9
+  adam_beta2: 0.98
+  adam_epsilon: 1.0e-06
+  max_grad_norm: 1.0
+  gradient_accumulation_steps: 4
+  log_every_steps: 10
+  eval_every_steps: 5000
+  trainer_save_steps: 200
+  trainer_save_total_limit: 1
+  keep_checkpoint_steps: []
+  metric_for_best_model: eval_val_acc_k16
+  trainer_optim: adamw_torch_fused
+  lr_scheduler_type: constant
+  min_lr_rate: 0.1
+  warmup_steps: 0
+  bf16: true
+  fp16: false
+  ddp_find_unused_parameters: false
+  auto_resume: true
+  icot_si:
+    enabled: true
+    steps_per_removed_token: 2000
+    removal_smoothing_lambda: 4.0
+    reset_optimizer: true

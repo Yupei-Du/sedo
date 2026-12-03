@@ -1,0 +1,48 @@
+{
+  "task": "maze",
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "tokenizer_key": "qwen",
+  "method": "sedo",
+  "views": 8,
+  "step_group_size": 1,
+  "probability": 0.3,
+  "seed": 42,
+  "sampling_seed": 42,
+  "data_root": "release_data",
+  "output_dir": "runs/maze_qwen17_sedo",
+  "max_steps": 80000,
+  "validation_steps": [
+    80000
+  ],
+  "snapshot_steps": [
+    80000
+  ],
+  "test_steps": [
+    80000
+  ],
+  "recovery_every": 1000,
+  "learning_rate": 5e-06,
+  "lr_schedule": "warmup_cosine",
+  "warmup_steps": 1000,
+  "min_lr_ratio": 0.1,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "epsilon": 1e-08,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "microbatch": 2,
+  "devices": 1,
+  "precision": "bf16-mixed",
+  "accelerator": "cuda",
+  "gradient_checkpointing": true,
+  "attention": "flex",
+  "capacity": 8192,
+  "global_batch": 4,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": -1,
+  "max_new_tokens": 7680,
+  "max_model_len": 16384
+}
