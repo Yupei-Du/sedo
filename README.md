@@ -5,7 +5,7 @@ Code for [SeDo: Learning to Reason Implicitly Improves Explicit Reasoning on Har
 Step Dropout (SeDo) trains on complete reasoning traces and on copies with some steps randomly removed.
 
 <p align="center">
-  <img src="assets/overview.png" width="460" alt="During training on easier problems, SeDo randomly omits steps so the model learns to infer them. On harder problems, it achieves higher accuracy than training on complete traces alone.">
+  <img src="assets/overview.gif" width="640" alt="A complete chain of thought shows Steps 1 to 5. With step dropout, Steps 2 and 3 are omitted, and the model infers them implicitly to go from Step 1 to Step 4.">
 </p>
 
 ## Setup
